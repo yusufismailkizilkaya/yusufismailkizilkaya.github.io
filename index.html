@@ -1,144 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
-  <title> yusuf Projeler</title>
+  <title>Yusuf İsmail Kızılkaya | Projeler</title>
   <style>
     :root {
-      --bg: #0d1117;
-      --card-bg: #161b22;
-      --border: #30363d;
-      --text: #c9d1d9;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --btn-bg: #21262d;
-      --btn-hover: #30363d;
+      --text-main: #ffffff;
+      --text-muted: rgba(235, 250, 255, 0.85);
+      --glass-bg: rgba(255, 255, 255, 0.14);
+      --glass-hover: rgba(255, 255, 255, 0.22);
+      --glass-border: rgba(255, 255, 255, 0.35);
+      --aqua-glow: #7ef9ff;
     }
+
     * { box-sizing: border-box; }
+
     body {
+      margin: 0;
+      min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 40px 20px;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      color: var(--text-main);
+      /* Derin okyanus mavisinden su yüzeyi turkuazına Aero geçişi */
+      background: linear-gradient(180deg, #00b4d8 0%, #0077b6 45%, #023e8a 85%, #03045e 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
     }
+
+    /* Üstten süzülen su altı ışık hüzmeleri (God Rays) */
+    .light-rays {
+      position: fixed;
+      top: -10%;
+      left: 0;
+      width: 100%;
+      height: 75vh;
+      pointer-events: none;
+      z-index: 0;
+      background: 
+        repeating-linear-gradient(
+          105deg,
+          rgba(255, 255, 255, 0.08) 0%,
+          rgba(255, 255, 255, 0.01) 6%,
+          transparent 12%,
+          rgba(144, 224, 239, 0.09) 18%,
+          transparent 24%
+        );
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+      animation: swayRays 12s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+
+    @keyframes swayRays {
+      0% { transform: skewX(-4deg) scaleX(1); opacity: 0.75; }
+      100% { transform: skewX(4deg) scaleX(1.06); opacity: 1; }
+    }
+
+    /* Baloncuk konteyneri */
+    #bubbles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    /* Frutiger Aero parlak su baloncuğu stili */
+    .bubble {
+      position: absolute;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 30% 30%,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(255, 255, 255, 0.25) 22%,
+        rgba(144, 224, 239, 0.1) 65%,
+        rgba(255, 255, 255, 0.45) 100%
+      );
+      box-shadow:
+        inset 0 0 8px rgba(255, 255, 255, 0.6),
+        0 0 10px rgba(126, 249, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.9);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(18px) scale(1);
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(-14px) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    /* Ana içerik alanı */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
     header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.08));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 24px 28px;
       margin-bottom: 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
+      box-shadow: 0 8px 32px rgba(0, 30, 60, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.5);
     }
-    h1 { margin: 0; font-size: 1.6rem; }
+
+    h1 {
+      margin: 0;
+      font-size: 1.7rem;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 10px rgba(0, 40, 80, 0.35);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      display: block;
+      margin-top: 4px;
+    }
+
     .controls {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 24px;
     }
+
     input, select {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 12px;
       font-size: 0.95rem;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3);
+      transition: all 0.2s ease;
     }
-    input { flex: 1; min-width: 220px; }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    input::placeholder { color: rgba(255, 255, 255, 0.72); }
+    input { flex: 1; min-width: 240px; }
+    select option { background: #005f99; color: #ffffff; }
+
+    input:focus, select:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.24);
+      border-color: var(--aqua-glow);
+      box-shadow: 0 0 14px rgba(126, 249, 255, 0.45);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
+
+    /* Aero Glass Kartlar */
     .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.08) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s;
+      box-shadow: 0 8px 24px rgba(0, 25, 55, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
     }
-    .card:hover { border-color: var(--accent); }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.12) 100%);
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 12px 30px rgba(0, 35, 75, 0.3), 0 0 18px rgba(126, 249, 255, 0.3);
+    }
+
     .card-title {
-      color: var(--accent);
+      color: #ffffff;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 1.15rem;
       word-break: break-word;
+      text-shadow: 0 1px 6px rgba(0, 40, 80, 0.3);
     }
-    .card-title:hover { text-decoration: underline; }
+
+    .card-title:hover {
+      color: var(--aqua-glow);
+      text-decoration: underline;
+    }
+
     .desc {
       font-size: 0.9rem;
-      color: var(--muted);
-      margin: 10px 0 16px;
+      color: var(--text-muted);
+      margin: 10px 0 18px;
+      line-height: 1.5;
     }
+
     .footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 0.82rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
       padding-top: 12px;
       gap: 8px;
     }
-    .badges { display: flex; gap: 10px; align-items: center; }
+
+    .badges { display: flex; gap: 8px; align-items: center; }
+
     .lang {
-      background: rgba(88, 166, 255, 0.12);
-      color: var(--accent);
-      padding: 2px 8px;
-      border-radius: 12px;
-      font-weight: 500;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.78rem;
     }
+
     .actions { display: flex; gap: 8px; }
+
+    /* Parlaksı Aero Butonlar */
     .btn {
-      background: var(--btn-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: linear-gradient(180deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.14) 50%, rgba(255,255,255,0.22) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
       text-decoration: none;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      transition: background 0.15s;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 2px 6px rgba(0, 30, 60, 0.15);
+      transition: all 0.18s ease;
     }
-    .btn:hover { background: var(--btn-hover); }
+
+    .btn:hover {
+      background: linear-gradient(180deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.34) 100%);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+    }
+
     .btn-live {
-      border-color: #238636;
-      color: #3fb950;
+      background: linear-gradient(180deg, rgba(72, 239, 178, 0.55) 0%, rgba(16, 185, 129, 0.35) 50%, rgba(52, 211, 153, 0.45) 100%);
+      border-color: rgba(167, 243, 208, 0.8);
     }
-    #status { color: var(--muted); text-align: center; padding: 40px 0; }
+
+    .btn-live:hover {
+      box-shadow: 0 0 14px rgba(110, 231, 183, 0.75);
+    }
+
+    #status {
+      text-align: center;
+      padding: 40px 0;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div>
-      <h1>Yusuf İsmail Kızılkaya</h1>
-      <span style="color: var(--muted); font-size: 0.9rem;">GitHub Projeleri &amp; Araçlar</span>
-    </div>
-    <a href="https://github.com/yusufismailkizilkaya" target="_blank" class="btn">GitHub Profili ↗</a>
-  </header>
+  <!-- Su altı ışık hüzmeleri ve yükselen baloncuk katmanları -->
+  <div class="light-rays"></div>
+  <div id="bubbles-container"></div>
 
-  <div class="controls">
-    <input type="text" id="search" placeholder="Repo adı veya açıklamada ara...">
-    <select id="lang-filter">
-      <option value="">Tüm Diller</option>
-    </select>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Yusuf İsmail Kızılkaya</h1>
+        <span class="subtitle">GitHub Projeleri &amp; Web Araçları</span>
+      </div>
+      <a href="https://github.com/yusufismailkizilkaya" target="_blank" class="btn">GitHub Profili ↗</a>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="search" placeholder="Repo adı veya açıklamada ara...">
+      <select id="lang-filter">
+        <option value="">Tüm Diller</option>
+      </select>
+    </div>
+
+    <div id="status">Repolar yükleniyor...</div>
+    <div class="grid" id="repo-list"></div>
   </div>
 
-  <div id="status">Repolar yükleniyor...</div>
-  <div class="grid" id="repo-list"></div>
-
   <script>
+    // Su altı baloncuklarını oluştur
+    function createBubbles() {
+      const container = document.getElementById('bubbles-container');
+      const bubbleCount = 26;
+
+      for (let i = 0; i < bubbleCount; i++) {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+
+        const size = Math.random() * 34 + 8; // 8px - 42px arası boyut
+        const left = Math.random() * 100; // Yatay konum (%)
+        const duration = Math.random() * 14 + 10; // 10s - 24s arası yükselme süresi
+        const delay = Math.random() * 15; // Başlangıç gecikmesi
+
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.left = `${left}%`;
+        bubble.style.animationDuration = `${duration}s`;
+        bubble.style.animationDelay = `-${delay}s`;
+
+        container.appendChild(bubble);
+      }
+    }
+
     const USERNAME = 'yusufismailkizilkaya';
     let allRepos = [];
 
@@ -149,7 +347,6 @@
         if (!res.ok) throw new Error('API limiti aşıldı veya bağlantı hatası.');
         const data = await res.json();
 
-        // Fork olmayan ve ana site reposu dışındaki repoları al
         allRepos = data.filter(r => !r.fork && r.name.toLowerCase() !== `${USERNAME}.github.io`);
 
         populateLanguages(allRepos);
@@ -176,12 +373,11 @@
       container.innerHTML = '';
 
       if (repos.length === 0) {
-        container.innerHTML = '<p style="color:var(--muted)">Eşleşen repo bulunamadı.</p>';
+        container.innerHTML = '<p style="color:var(--text-muted)">Eşleşen repo bulunamadı.</p>';
         return;
       }
 
       repos.forEach(repo => {
-        // GitHub Pages aktifse veya homepage tanımlıysa canlı link oluştur
         const liveUrl = repo.homepage
           ? repo.homepage
           : (repo.has_pages ? `https://${USERNAME}.github.io/${repo.name}/` : null);
@@ -223,6 +419,7 @@
     document.getElementById('search').addEventListener('input', filterRepos);
     document.getElementById('lang-filter').addEventListener('change', filterRepos);
 
+    createBubbles();
     loadRepos();
   </script>
 </body>
